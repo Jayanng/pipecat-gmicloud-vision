@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pipecat-gmicloud-vision"
+version = "0.1.0"
+description = "Pipecat vision service for GMI Cloud vision-language models."
+readme = "README.md"
+license = "BSD-2-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Jayanng" }]
+keywords = ["pipecat", "vision", "gmi-cloud", "gemini", "qwen"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "aiohttp>=3.14.4,<4",
+    "loguru~=0.7.3",
+    "Pillow>=11.1,<14",
+    "pipecat-ai>=1.17,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/Jayanng/pipecat-gmicloud-vision"
+Repository = "https://github.com/Jayanng/pipecat-gmicloud-vision"
+Issues = "https://github.com/Jayanng/pipecat-gmicloud-vision/issues"
+Changelog = "https://github.com/Jayanng/pipecat-gmicloud-vision/blob/Master/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pipecat_gmicloud_vision = ["py.typed"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
